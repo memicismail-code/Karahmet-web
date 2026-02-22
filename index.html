@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industriemontage Karahmet | Kühlraumbau & Industriebau</title>
+    <meta name="description"
+        content="Industriemontage Karahmet – Ihr Partner für Kühlraumbau, Hallenbau und Industriebau in ganz Deutschland. Professionelle Montage mit über 500 Projekten.">
+    <meta name="keywords" content="Industriemontage, Kühlraumbau, Hallenbau, Kältetechnik, Ladenbau, Schwetzingen">
+    <meta property="og:title" content="Industriemontage Karahmet">
+    <meta property="og:description" content="Präzision im Industriebau & Kühlraumbau – bundesweiter Einsatz.">
+    <meta property="og:type" content="website">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            <svg class="logo-mark" width="40" height="40" viewBox="0 0 40 40" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M8 6C8 4.89543 8.89543 4 10 4H14C15.1046 4 16 4.89543 16 6V34C16 35.1046 15.1046 36 14 36H10C8.89543 36 8 35.1046 8 34V6Z"
+                    fill="#0f4c9c" />
+                <path
+                    d="M34.8284 4.82843C35.5786 4.07828 36.8449 4.07828 37.5951 4.82843C38.3452 5.57857 38.3452 6.8449 37.5951 7.59505L21.4142 23.7759C20.6641 24.526 19.3977 24.526 18.6476 23.7759C17.8974 23.0257 17.8974 21.7594 18.6476 21.0093L34.8284 4.82843Z"
+                    fill="#eb4545" />
+                <path
+                    d="M18.6476 18.9907C17.8974 18.2406 17.8974 16.9743 18.6476 16.2241C19.3977 15.474 20.6641 15.474 21.4142 16.2241L37.5951 32.405C38.3452 33.1551 38.3452 34.4214 37.5951 35.1716C36.8449 35.9217 35.5786 35.9217 34.8284 35.1716L18.6476 18.9907Z"
+                    fill="#eb4545" />
+            </svg>
+            <div class="logo-text">
+                <span class="logo-sub">Industriemontage</span>
+                <span class="logo-main">Karahmet</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" data-i18n="navHome">Startseite</a>
+            <a href="#about" data-i18n="navAbout">Über uns</a>
+            <a href="#services" data-i18n="navServices">Leistungen</a>
+            <a href="#locations" data-i18n="navLocations">Standorte</a>
+            <a href="#contact" class="btn-nav" data-i18n="navContact">Kontakt</a>
+            <div class="lang-switcher">
+                <button id="lang-de" class="lang-btn active" onclick="setLanguage('de')">DE</button>
+                <div class="lang-divider"></div>
+                <button id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+            </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-gradient-orb hero-orb-1"></div>
+        <div class="hero-gradient-orb hero-orb-2"></div>
+        <div class="hero-content reveal">
+            <div class="hero-badge" data-i18n="heroBadge">🔧 Ihr Partner für Industriemontage</div>
+            <h1 data-i18n="heroTitle">Präzision im <span class="gradient-text">Industriebau</span> &
+                Kühlraumbau</h1>
+            <p class="hero-subtitle" data-i18n="heroDesc">Wir liefern erstklassige Montagedienstleistungen,
+                Kältetechnik und Hallenbau in ganz Deutschland. Exzellenz, Sicherheit und Zuverlässigkeit stehen bei
+                unseren Projekten an erster Stelle.</p>
+            <div class="hero-actions">
+                <a href="#services" class="btn-primary" data-i18n="btnExpertise">
+                    <span>Unsere Expertise</span>
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+                <a href="#locations" class="btn-secondary" data-i18n="btnLocations">
+                    <span>Einsatzorte ansehen</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-suffix">+</div>
+                <div class="stat-label" data-i18n="stat1">Projekte abgeschlossen</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="120">0</div>
+                <div class="stat-suffix">+</div>
+                <div class="stat-label" data-i18n="stat2">Experten im Team</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-suffix">+</div>
+                <div class="stat-label" data-i18n="stat3">Jahre Erfahrung</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="5">0</div>
+                <div class="stat-suffix"></div>
+                <div class="stat-label" data-i18n="stat4">Standorte in Deutschland</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-visual reveal">
+                <div class="about-image-grid">
+                    <div class="about-img-card about-img-card-1">
+                        <i class="ph ph-buildings"></i>
+                        <span data-i18n="aboutCard1">Hallenbau</span>
+                    </div>
+                    <div class="about-img-card about-img-card-2">
+                        <i class="ph ph-snowflake"></i>
+                        <span data-i18n="aboutCard2">Kältetechnik</span>
+                    </div>
+                    <div class="about-img-card about-img-card-3">
+                        <i class="ph ph-wrench"></i>
+                        <span data-i18n="aboutCard3">Montage</span>
+                    </div>
+                    <div class="about-img-card about-img-card-4">
+                        <i class="ph ph-shield-check"></i>
+                        <span data-i18n="aboutCard4">Qualität</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text reveal">
+                <div class="section-label" data-i18n="aboutLabel">Über uns</div>
+                <h2 data-i18n="aboutTitle">Industriemontage mit Leidenschaft & Erfahrung</h2>
+                <p data-i18n="aboutDesc">Seit über 15 Jahren sind wir Ihr zuverlässiger Partner für professionelle
+                    Industriemontage in ganz Deutschland. Unser erfahrenes Team aus über 120 Fachkräften realisiert
+                    Projekte in den Bereichen Kühlraumbau, Hallenbau und Ladenbau – termingerecht, effizient und in
+                    höchster Qualität.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="ph-fill ph-check-circle"></i>
+                        <span data-i18n="aboutFeat1">TÜV-zertifizierte Qualitätsstandards</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="ph-fill ph-check-circle"></i>
+                        <span data-i18n="aboutFeat2">Bundesweite Einsatzbereitschaft</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="ph-fill ph-check-circle"></i>
+                        <span data-i18n="aboutFeat3">Termingerechte Projektabwicklung</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="ph-fill ph-check-circle"></i>
+                        <span data-i18n="aboutFeat4">Persönliche Beratung & Betreuung</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header reveal">
+            <div class="section-label" data-i18n="servicesLabel">Leistungen</div>
+            <h2 data-i18n="servicesTitle">Unsere Leistungen</h2>
+            <p data-i18n="servicesDesc">Umfassende Lösungen für moderne Industrie- und Kälteanlagen.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon-wrapper">
+                    <i class="ph ph-snowflake service-icon"></i>
+                </div>
+                <h3 data-i18n="service1Title">Kühlraumbau & Kältetechnik</h3>
+                <p data-i18n="service1Desc">Fachgerechte Planung und Realisierung von Kühlhallen, Kühlzellen und
+                    Verbundanlagen für Handel und Gastronomie.</p>
+                <a href="#contact" class="service-link" data-i18n="serviceLink">Mehr erfahren →</a>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon-wrapper">
+                    <i class="ph ph-buildings service-icon"></i>
+                </div>
+                <h3 data-i18n="service2Title">Hallenbau & Industriebau</h3>
+                <p data-i18n="service2Desc">Komplettlösungen im Bereich Hallenbau, von der Planung bis zur fertigen
+                    Montage hochmoderner Industrieanlagen.</p>
+                <a href="#contact" class="service-link" data-i18n="serviceLink">Mehr erfahren →</a>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon-wrapper">
+                    <i class="ph ph-storefront service-icon"></i>
+                </div>
+                <h3 data-i18n="service3Title">Ladenbau & Gebäudetechnik</h3>
+                <p data-i18n="service3Desc">Verwirklichung Ihres Traumes vom eigenen Ladengeschäft mit perfekter
+                    Gebäude- und Klimatechnik.</p>
+                <a href="#contact" class="service-link" data-i18n="serviceLink">Mehr erfahren →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="locations" class="map-section">
+        <div class="section-header reveal">
+            <div class="section-label" data-i18n="mapLabel">Standorte</div>
+            <h2 data-i18n="mapTitle">Unsere Einsatzorte in Deutschland</h2>
+            <p data-i18n="mapDesc">Entdecken Sie die Standorte, an denen unsere Teams erfolgreich Projekte umgesetzt
+                haben.</p>
+        </div>
+        <div class="map-container-wrapper reveal">
+            <div id="germany-map"></div>
+            <div class="map-info">
+                <h3 data-i18n="mapSubtitle">Bundesweiter Einsatz</h3>
+                <p data-i18n="mapSubdesc">Wir sind in verschiedenen industriellen Zentren Deutschlands tätig und bieten
+                    schnelle Reaktionszeiten sowie engagierte Teams vor Ort für Ihre Montageprojekte.</p>
+                <ul class="location-list">
+                    <li><i class="ph-fill ph-map-pin"></i> <span data-i18n="loc1">Schwetzingen - Hauptsitz &
+                            Planung</span></li>
+                    <li><i class="ph-fill ph-map-pin"></i> <span data-i18n="loc2">Berlin - Industrie- &
+                            Hallenbau</span></li>
+                    <li><i class="ph-fill ph-map-pin"></i> <span data-i18n="loc3">München - Ladenbau &
+                            Kältetechnik</span></li>
+                    <li><i class="ph-fill ph-map-pin"></i> <span data-i18n="loc4">Frankfurt - Logistikzentren</span>
+                    </li>
+                    <li><i class="ph-fill ph-map-pin"></i> <span data-i18n="loc5">Hamburg -
+                            Infrastrukturprojekte</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info-side reveal">
+                <div class="section-label" data-i18n="contactLabel">Kontakt</div>
+                <h2 data-i18n="contactTitle">Lassen Sie uns Ihr Projekt besprechen</h2>
+                <p data-i18n="contactDesc">Kontaktieren Sie uns für eine kostenlose Beratung. Wir freuen uns auf Ihre
+                    Anfrage.</p>
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="ph ph-phone"></i></div>
+                        <div>
+                            <strong data-i18n="contactPhoneLabel">Telefon</strong>
+                            <p>0177 213 4101</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="ph ph-envelope-simple"></i></div>
+                        <div>
+                            <strong>E-Mail</strong>
+                            <p>contact@karahmet-industriemontage.de</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="ph ph-map-pin"></i></div>
+                        <div>
+                            <strong data-i18n="contactAddressLabel">Adresse</strong>
+                            <p>Marstallstraße 47c, 68723 Schwetzingen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form reveal" id="contactForm">
+                <div class="form-group">
+                    <label for="name" data-i18n="formName">Name</label>
+                    <input type="text" id="name" required placeholder="">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-Mail</label>
+                    <input type="email" id="email" required placeholder="">
+                </div>
+                <div class="form-group">
+                    <label for="subject" data-i18n="formSubject">Betreff</label>
+                    <input type="text" id="subject" placeholder="">
+                </div>
+                <div class="form-group">
+                    <label for="message" data-i18n="formMessage">Nachricht</label>
+                    <textarea id="message" rows="5" required placeholder=""></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-submit" data-i18n="formSubmit">
+                    <span>Nachricht senden</span>
+                    <i class="ph ph-paper-plane-tilt"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo footer-logo">
+                    <svg class="logo-mark" width="48" height="48" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8 6C8 4.89543 8.89543 4 10 4H14C15.1046 4 16 4.89543 16 6V34C16 35.1046 15.1046 36 14 36H10C8.89543 36 8 35.1046 8 34V6Z"
+                            fill="#0f4c9c" />
+                        <path
+                            d="M34.8284 4.82843C35.5786 4.07828 36.8449 4.07828 37.5951 4.82843C38.3452 5.57857 38.3452 6.8449 37.5951 7.59505L21.4142 23.7759C20.6641 24.526 19.3977 24.526 18.6476 23.7759C17.8974 23.0257 17.8974 21.7594 18.6476 21.0093L34.8284 4.82843Z"
+                            fill="#eb4545" />
+                        <path
+                            d="M18.6476 18.9907C17.8974 18.2406 17.8974 16.9743 18.6476 16.2241C19.3977 15.474 20.6641 15.474 21.4142 16.2241L37.5951 32.405C38.3452 33.1551 38.3452 34.4214 37.5951 35.1716C36.8449 35.9217 35.5786 35.9217 34.8284 35.1716L18.6476 18.9907Z"
+                            fill="#eb4545" />
+                    </svg>
+                    <div class="logo-text">
+                        <span class="logo-sub">Industriemontage</span>
+                        <span class="logo-main">Karahmet</span>
+                    </div>
+                </div>
+                <p class="footer-tagline" data-i18n="footerTagline">Ihr Partner für professionelle Industriemontage in
+                    ganz Deutschland.</p>
+            </div>
+            <div class="footer-links-group">
+                <h4 data-i18n="footerLinksTitle">Quicklinks</h4>
+                <a href="#home" data-i18n="navHome">Startseite</a>
+                <a href="#about" data-i18n="navAbout">Über uns</a>
+                <a href="#services" data-i18n="navServices">Leistungen</a>
+                <a href="#locations" data-i18n="navLocations">Standorte</a>
+                <a href="#contact" data-i18n="navContact">Kontakt</a>
+            </div>
+            <div class="footer-links-group">
+                <h4 data-i18n="footerServicesTitle">Leistungen</h4>
+                <a href="#services" data-i18n="service1Title">Kühlraumbau & Kältetechnik</a>
+                <a href="#services" data-i18n="service2Title">Hallenbau & Industriebau</a>
+                <a href="#services" data-i18n="service3Title">Ladenbau & Gebäudetechnik</a>
+            </div>
+            <div class="footer-contact-col">
+                <h4 data-i18n="navContact">Kontakt</h4>
+                <p><i class="ph ph-phone"></i> 0177 213 4101</p>
+                <p><i class="ph ph-envelope-simple"></i> contact@karahmet-industriemontage.de</p>
+                <p><i class="ph ph-map-pin"></i> Marstallstraße 47c, 68723 Schwetzingen</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span data-i18n="footerRights">Industriemontage Karahmet. Alle Rechte vorbehalten.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
